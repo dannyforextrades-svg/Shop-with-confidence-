@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop With Confidence | Personal Shopper Uganda</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#F8FAFC;color:#0F172A;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+
+:root{
+  --blue:#0F2D6B;
+  --royal:#2563EB;
+  --gold:#FACC15;
+  --gold2:#D97706;
+  --white:#fff;
+  --gray:#F8FAFC;
+  --border:#E2E8F0;
+  --text:#0F172A;
+  --soft:#64748B;
+}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s;}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none;}
+.ld-title{font-size:1.6rem;font-weight:900;color:#fff;letter-spacing:2px;margin-bottom:1.5rem;}
+.ld-title span{color:var(--gold);}
+.ld-bar{width:180px;height:4px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;}
+.ld-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--royal));border-radius:99px;animation:ldAnim 1.8s ease forwards;}
+@keyframes ldAnim{from{width:0}to{width:100%}}
+
+/* ANNOUNCEMENT */
+.ann{background:linear-gradient(90deg,var(--blue),var(--royal),var(--blue));padding:9px 0;overflow:hidden;}
+.ann-wrap{display:flex;gap:3rem;white-space:nowrap;animation:ticker 25s linear infinite;width:max-content;}
+.ann-wrap span{font-size:.8rem;font-weight:700;color:#fff;display:inline-flex;align-items:center;gap:6px;}
+.ann-wrap .g{color:var(--gold);}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:500;background:rgba(15,45,107,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(250,204,21,.2);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:65px;}
+.nav-logo{font-size:1.15rem;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px;}
+.nav-logo .ic{width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.nav-logo span{color:var(--gold);}
+.nav-links{display:flex;gap:1.8rem;align-items:center;}
+.nav-links a{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.85);transition:.3s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--blue)!important;padding:7px 18px;border-radius:99px;font-weight:700!important;}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.ham span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:.3s;}
+.ham.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+.mob-menu{display:none;position:fixed;top:65px;inset-x:0;background:rgba(10,28,75,.98);padding:1.5rem 5%;flex-direction:column;gap:1.2rem;z-index:499;border-bottom:2px solid rgba(250,204,21,.3);}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-size:.95rem;font-weight:600;color:#fff;padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.1);}
+
+/* HERO */
+.hero{min-height:100vh;background:linear-gradient(135deg,#060f2b,var(--blue),#1a3a7c);display:flex;align-items:center;padding:7rem 5% 4rem;position:relative;overflow:hidden;}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.2;animation:blobFloat 7s ease-in-out infinite alternate;}
+.hero-blob.b1{width:420px;height:420px;background:var(--royal);top:-80px;right:-80px;}
+.hero-blob.b2{width:260px;height:260px;background:var(--gold);bottom:60px;right:25%;animation-delay:2s;}
+.hero-blob.b3{width:180px;height:180px;background:#7C3AED;top:35%;left:5%;animation-delay:4s;}
+@keyframes blobFloat{from{transform:scale(1) translate(0,0)}to{transform:scale(1.15) translate(15px,-15px)}}
+.hero-inner{max-width:700px;position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(250,204,21,.15);border:1px solid rgba(250,204,21,.4);color:var(--gold);padding:5px 14px;border-radius:99px;font-size:.75rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:1.3rem;animation:fadeUp .8s ease both;}
+.hero-title{font-size:clamp(2.2rem,7vw,4rem);font-weight:900;color:#fff;line-height:1.1;margin-bottom:1.2rem;animation:fadeUp .8s .15s ease both;}
+.hero-title .hl{color:var(--gold);text-shadow:0 0 30px rgba(250,204,21,.5);}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,.75);line-height:1.7;margin-bottom:1.8rem;animation:fadeUp .8s .3s ease both;}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.9rem;animation:fadeUp .8s .45s ease both;}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--blue);padding:13px 28px;border-radius:99px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:7px;transition:.3s;border:none;cursor:pointer;}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(250,204,21,.45);}
+.btn-green{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:13px 28px;border-radius:99px;font-weight:700;font-size:.9rem;display:inline-flex;align-items:center;gap:7px;transition:.3s;}
+.btn-green:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(37,211,102,.45);}
+.btn-white{border:2px solid rgba(255,255,255,.4);color:#fff;padding:11px 24px;border-radius:99px;font-weight:600;font-size:.9rem;display:inline-flex;align-items:center;gap:7px;transition:.3s;background:transparent;}
+.btn-white:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{display:flex;gap:2rem;margin-top:2rem;animation:fadeUp .8s .6s ease both;}
+.h-stat .n{font-size:1.7rem;font-weight:900;color:var(--gold);}
+.h-stat .l{font-size:.72rem;color:rgba(255,255,255,.6);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+
+/* FLOATING ICONS IN HERO */
+.float-icons{position:absolute;right:5%;top:50%;transform:translateY(-50%);display:none;}
+
+/* SECTIONS */
+.sec{padding:5rem 5%;}
+.container{max-width:1200px;margin:0 auto;}
+.sec-lbl{font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--royal);display:flex;align-items:center;gap:7px;margin-bottom:.8rem;}
+.sec-lbl::before{content:'';width:20px;height:2px;background:var(--gold);border-radius:2px;}
+.sec-title{font-size:clamp(1.7rem,3.5vw,2.5rem);font-weight:900;color:var(--text);line-height:1.2;margin-bottom:.8rem;}
+.sec-title span{color:var(--royal);}
+.sec-sub{font-size:.95rem;color:var(--soft);line-height:1.7;max-width:560px;}
+.center{text-align:center;}
+.center .sec-lbl{justify-content:center;}
+.center .sec-sub{margin:0 auto;}
+
+/* ABOUT */
+.about{background:#fff;}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.about-box{border-radius:24px;background:linear-gradient(135deg,var(--blue),var(--royal));aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:7rem;box-shadow:0 20px 60px rgba(37,99,235,.25);position:relative;}
+.about-badge{position:absolute;bottom:-18px;right:-18px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--blue);padding:1.2rem;border-radius:18px;text-align:center;font-weight:900;box-shadow:0 8px 25px rgba(250,204,21,.4);}
+.about-badge .bn{font-size:1.8rem;display:block;line-height:1;}
+.about-badge .bs{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.8rem;}
+.feat-item{display:flex;align-items:center;gap:9px;background:var(--gray);padding:11px 14px;border-radius:11px;font-size:.84rem;font-weight:600;}
+
+/* CATEGORIES */
+.cats{background:var(--gray);}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:2.5rem;}
+.cat-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border);transition:.35s;cursor:pointer;}
+.cat-card:hover{transform:translateY(-7px);box-shadow:0 18px 50px rgba(37,99,235,.18);border-color:var(--royal);}
+.cat-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;transition:.35s;}
+.cat-card:hover .cat-img{transform:scale(1.06);}
+.cat-card:nth-child(1) .cat-img{background:linear-gradient(135deg,#FDF2F8,#FCE7F3);}
+.cat-card:nth-child(2) .cat-img{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);}
+.cat-card:nth-child(3) .cat-img{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);}
+.cat-card:nth-child(4) .cat-img{background:linear-gradient(135deg,#F0FDF4,#DCFCE7);}
+.cat-card:nth-child(5) .cat-img{background:linear-gradient(135deg,#F5F3FF,#EDE9FE);}
+.cat-card:nth-child(6) .cat-img{background:linear-gradient(135deg,#FFF7ED,#FFEDD5);}
+.cat-body{padding:1.2rem;}
+.cat-name{font-weight:700;font-size:1rem;margin-bottom:.3rem;}
+.cat-desc{font-size:.78rem;color:var(--soft);margin-bottom:1rem;line-height:1.5;}
+.cat-btn{font-size:.78rem;font-weight:700;color:var(--royal);display:inline-flex;align-items:center;gap:5px;}
+
+/* HOW IT WORKS */
+.how{background:linear-gradient(135deg,var(--blue),#1a3a8c);color:#fff;}
+.how .sec-lbl{color:var(--gold);}
+.how .sec-title{color:#fff;}
+.how .sec-title span{color:var(--gold);}
+.how .sec-sub{color:rgba(255,255,255,.7);}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:3.5rem;}
+.step{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:1.8rem 1.2rem;text-align:center;transition:.35s;position:relative;}
+.step:hover{background:rgba(255,255,255,.14);transform:translateY(-5px);border-color:rgba(250,204,21,.5);}
+.step-num{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:26px;height:26px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;color:var(--blue);}
+.step-ico{font-size:2.2rem;margin-bottom:.8rem;display:block;}
+.step-t{font-weight:700;font-size:.85rem;margin-bottom:.5rem;color:#fff;}
+.step-d{font-size:.76rem;color:rgba(255,255,255,.65);line-height:1.5;}
+
+/* PRODUCTS */
+.products{background:#fff;}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;margin-top:2.5rem;}
+.prod-card{background:#fff;border-radius:18px;border:1px solid var(--border);overflow:hidden;transition:.35s;}
+.prod-card:hover{transform:translateY(-7px);box-shadow:0 20px 50px rgba(0,0,0,.1);border-color:var(--royal);}
+.prod-img{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;}
+.prod-card:nth-child(1) .prod-img{background:linear-gradient(135deg,#FDF2F8,#fbcfe8);}
+.prod-card:nth-child(2) .prod-img{background:linear-gradient(135deg,#EFF6FF,#bfdbfe);}
+.prod-card:nth-child(3) .prod-img{background:linear-gradient(135deg,#FFFBEB,#fde68a);}
+.prod-card:nth-child(4) .prod-img{background:linear-gradient(135deg,#F0FDF4,#bbf7d0);}
+.prod-card:nth-child(5) .prod-img{background:linear-gradient(135deg,#F5F3FF,#ddd6fe);}
+.prod-card:nth-child(6) .prod-img{background:linear-gradient(135deg,#FFF7ED,#fed7aa);}
+.prod-card:nth-child(7) .prod-img{background:linear-gradient(135deg,#FDF2F8,#f5d0fe);}
+.prod-card:nth-child(8) .prod-img{background:linear-gradient(135deg,#EFF6FF,#bae6fd);}
+.prod-tag{position:absolute;top:10px;left:10px;background:linear-gradient(135deg,var(--royal),var(--blue));color:#fff;font-size:.62rem;font-weight:700;padding:3px 9px;border-radius:99px;}
+.prod-body{padding:1rem;}
+.prod-name{font-weight:700;font-size:.9rem;margin-bottom:3px;}
+.prod-cat{font-size:.72rem;color:var(--soft);margin-bottom:.8rem;}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+.prod-price{font-weight:900;font-size:1rem;color:var(--royal);}
+.prod-btn{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:6px 12px;border-radius:99px;font-size:.7rem;font-weight:700;display:inline-flex;align-items:center;gap:4px;transition:.3s;white-space:nowrap;}
+.prod-btn:hover{transform:scale(1.05);box-shadow:0 5px 18px rgba(37,211,102,.4);}
+
+/* WHY */
+.why{background:var(--gray);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem;}
+.why-card{background:#fff;border-radius:18px;padding:1.8rem;border:1px solid var(--border);transition:.35s;display:flex;align-items:flex-start;gap:.9rem;}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 18px 45px rgba(37,99,235,.12);border-color:var(--royal);}
+.why-ico{width:48px;height:48px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--royal));display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.why-t{font-weight:700;font-size:.95rem;margin-bottom:.3rem;}
+.why-d{font-size:.8rem;color:var(--soft);line-height:1.6;}
+
+/* DELIVERY */
+.delivery{background:linear-gradient(135deg,#0a1628,var(--blue));color:#fff;padding:5rem 5%;}
+.delivery .sec-lbl{color:var(--gold);}
+.delivery .sec-title{color:#fff;}
+.delivery .sec-title span{color:var(--gold);}
+.delivery .sec-sub{color:rgba(255,255,255,.7);}
+.del-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.del-map{display:flex;align-items:center;justify-content:center;}
+.map-box{width:280px;height:320px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:40% 60% 55% 45%/45% 50% 60% 55%;display:flex;align-items:center;justify-content:center;font-size:6rem;position:relative;animation:mapBeat 4s ease-in-out infinite;box-shadow:0 0 60px rgba(37,99,235,.3);}
+@keyframes mapBeat{0%,100%{box-shadow:0 0 50px rgba(37,99,235,.3)}50%{box-shadow:0 0 100px rgba(250,204,21,.2),0 0 60px rgba(37,99,235,.4)}}
+.del-dot{position:absolute;width:9px;height:9px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px rgba(250,204,21,.8);animation:dotP 2s ease-in-out infinite;}
+@keyframes dotP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.7}}
+.del-dot:nth-child(2){top:18%;left:42%;animation-delay:.3s;}
+.del-dot:nth-child(3){top:32%;right:22%;animation-delay:.6s;}
+.del-dot:nth-child(4){top:55%;left:28%;animation-delay:.9s;}
+.del-dot:nth-child(5){bottom:22%;right:28%;animation-delay:1.2s;}
+.del-dot:nth-child(6){bottom:15%;left:48%;animation-delay:1.5s;}
+.dist-list{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
+.dist-item{display:flex;align-items:center;gap:7px;font-size:.84rem;color:rgba(255,255,255,.8);font-weight:500;}
+.dist-item .pin{color:var(--gold);}
+
+/* STATS */
+.stats{background:linear-gradient(90deg,var(--royal),var(--blue));}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-b{padding:3.5rem 2rem;border-right:1px solid rgba(255,255,255,.1);text-align:center;transition:.3s;}
+.stat-b:last-child{border-right:none;}
+.stat-b:hover{background:rgba(255,255,255,.05);}
+.stat-n{font-size:2.7rem;font-weight:900;color:var(--gold);display:block;line-height:1;margin-bottom:.4rem;}
+.stat-l{font-size:.8rem;color:rgba(255,255,255,.75);}
+
+/* TESTIMONIALS */
+.testi{background:#fff;}
+.testi-wrap{overflow:hidden;margin-top:2.5rem;}
+.testi-track{display:flex;gap:1.3rem;transition:transform .6s cubic-bezier(.4,0,.2,1);}
+.testi-card{min-width:320px;background:var(--gray);border-radius:18px;padding:1.8rem;border:1px solid var(--border);flex-shrink:0;transition:.3s;}
+.testi-card:hover{box-shadow:0 18px 45px rgba(37,99,235,.12);border-color:var(--royal);}
+.t-quote{font-size:2rem;color:var(--royal);opacity:.2;margin-bottom:.8rem;line-height:1;}
+.t-text{font-size:.87rem;color:#334155;line-height:1.7;margin-bottom:1.2rem;font-style:italic;}
+.t-foot{display:flex;align-items:center;gap:.9rem;}
+.t-ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--royal));display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.t-name{font-weight:700;font-size:.85rem;}
+.t-loc{font-size:.72rem;color:var(--soft);}
+.t-stars{color:var(--gold);font-size:.78rem;letter-spacing:1px;}
+.t-nav{display:flex;justify-content:center;gap:.9rem;margin-top:1.8rem;}
+.t-btn{width:38px;height:38px;border-radius:50%;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:.3s;color:var(--soft);}
+.t-btn:hover{border-color:var(--royal);color:var(--royal);}
+
+/* CONTACT */
+.contact{background:var(--gray);}
+.con-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;}
+.con-info{display:flex;flex-direction:column;gap:1.2rem;}
+.con-item{display:flex;align-items:center;gap:.9rem;background:#fff;padding:1.3rem;border-radius:16px;border:1px solid var(--border);transition:.3s;}
+.con-item:hover{border-color:var(--royal);box-shadow:0 7px 25px rgba(37,99,235,.1);}
+.con-ico{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--royal));display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;color:#fff;}
+.con-lbl{font-size:.72rem;color:var(--soft);font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.con-val{font-weight:700;font-size:.9rem;margin-top:2px;}
+.wa-big{display:flex;align-items:center;gap:10px;justify-content:center;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:.9rem 1.8rem;border-radius:99px;font-weight:700;font-size:.95rem;transition:.3s;margin-top:.3rem;}
+.wa-big:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(37,211,102,.45);}
+.cf{background:#fff;border-radius:22px;padding:2.2rem;border:1px solid var(--border);box-shadow:0 8px 35px rgba(0,0,0,.05);}
+.cf h3{font-size:1.3rem;font-weight:700;margin-bottom:1.3rem;}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:.78rem;font-weight:600;margin-bottom:5px;}
+.fg input,.fg textarea,.fg select{width:100%;padding:11px 14px;border-radius:11px;border:1.5px solid var(--border);background:var(--gray);font-family:inherit;font-size:.88rem;color:var(--text);outline:none;transition:.3s;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--royal);background:#fff;box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.fg textarea{resize:vertical;min-height:110px;}
+.cf-submit{width:100%;background:linear-gradient(135deg,var(--royal),var(--blue));color:#fff;padding:13px;border-radius:11px;border:none;cursor:pointer;font-family:inherit;font-size:.95rem;font-weight:700;transition:.3s;}
+.cf-submit:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(37,99,235,.35);}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,var(--blue),#1e40af,var(--blue));background-size:200% 200%;animation:ctaBg 6s ease infinite;padding:5.5rem 5%;text-align:center;position:relative;overflow:hidden;}
+@keyframes ctaBg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(250,204,21,.1),transparent 70%);}
+.cta h2{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:900;color:#fff;margin-bottom:.8rem;position:relative;}
+.cta h2 span{color:var(--gold);}
+.cta p{font-size:1rem;color:rgba(255,255,255,.75);margin-bottom:2.2rem;position:relative;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;position:relative;}
+
+/* FOOTER */
+footer{background:#060e24;color:rgba(255,255,255,.7);padding:4.5rem 5% 2rem;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;}
+.foot-logo{font-size:1.3rem;font-weight:900;color:#fff;margin-bottom:.9rem;display:block;}
+.foot-logo span{color:var(--gold);}
+.foot-brand p{font-size:.82rem;line-height:1.7;margin-bottom:1.3rem;}
+.socials{display:flex;gap:.7rem;}
+.soc{width:35px;height:35px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:.3s;cursor:pointer;}
+.soc:hover{background:var(--royal);border-color:var(--royal);color:#fff;}
+.foot-col h4{font-size:.78rem;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem;}
+.foot-col li{margin-bottom:.6rem;}
+.foot-col li a{font-size:.8rem;color:rgba(255,255,255,.6);transition:.3s;}
+.foot-col li a:hover{color:var(--gold);}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.8rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;}
+.foot-bottom p{font-size:.76rem;}
+.foot-bottom span{color:var(--gold);}
+
+/* FLOATING WA */
+.fwa{position:fixed;bottom:1.8rem;right:1.8rem;z-index:999;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 7px 25px rgba(37,211,102,.5);transition:.3s;cursor:pointer;}
+.fwa::before,.fwa::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(37,211,102,.45);animation:wap 2s ease-in-out infinite;}
+.fwa::after{inset:-11px;border-color:rgba(37,211,102,.22);animation-delay:.5s;}
+.fwa:hover{transform:scale(1.1);}
+@keyframes wap{to{transform:scale(1.5);opacity:0}}
+.fwa-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--text);color:#fff;padding:5px 12px;border-radius:8px;font-size:.74rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s;}
+.fwa:hover .fwa-tip{opacity:1;}
+
+/* BACK TOP */
+.btt{position:fixed;bottom:5.8rem;right:1.8rem;z-index:998;width:40px;height:40px;border-radius:11px;background:rgba(15,45,107,.9);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:#fff;cursor:pointer;border:1px solid rgba(255,255,255,.15);transition:.3s;opacity:0;pointer-events:none;}
+.btt.show{opacity:1;pointer-events:auto;}
+.btt:hover{background:var(--royal);transform:translateY(-3px);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .prod-grid{grid-template-columns:repeat(3,1fr);}
+  .steps{grid-template-columns:repeat(3,1fr);}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:800px){
+  .nav-links{display:none;}
+  .ham{display:flex;}
+  .about-grid,.del-grid,.con-grid{grid-template-columns:1fr;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .stat-b:nth-child(2){border-right:none;}
+  .stat-b:nth-child(3){border-top:1px solid rgba(255,255,255,.1);}
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .steps{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:500px){
+  .cat-grid,.why-grid{grid-template-columns:1fr;}
+  .stats-row{grid-template-columns:1fr;}
+  .stat-b{border-right:none!important;border-top:1px solid rgba(255,255,255,.1);}
+  .stat-b:first-child{border-top:none;}
+  .hero-btns{flex-direction:column;align-items:flex-start;}
+  .hero-stats{flex-wrap:wrap;gap:1.2rem;}
+  .foot-grid{grid-template-columns:1fr;}
+  .testi-card{min-width:270px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-title">SHOP WITH <span>CONFIDENCE</span></div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/256768611039?text=Hello%20Shop%20With%20Confidence%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" class="fwa">
+  &#128362;
+  <span class="fwa-tip">Chat on WhatsApp</span>
+</a>
+
+<!-- BACK TOP -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#8679;</button>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann">
+  <div class="ann-wrap" id="ticker">
+    <span>&#128666; We Deliver Across <span class="g">All Districts of Uganda</span></span>
+    <span>&#128142; Quality Products At <span class="g">Affordable Prices</span></span>
+    <span>&#128241; Order Easily Through <span class="g">WhatsApp</span></span>
+    <span>&#128717; Fashion &bull; Jewelry &bull; <span class="g">Gadgets</span> &bull; Home Appliances</span>
+    <span>&#128205; Based in <span class="g">Ishaka, Uganda</span></span>
+    <span>&#9889; Fast Response &bull; <span class="g">Nationwide Delivery</span></span>
+    <span>&#128666; We Deliver Across <span class="g">All Districts of Uganda</span></span>
+    <span>&#128142; Quality Products At <span class="g">Affordable Prices</span></span>
+    <span>&#128241; Order Easily Through <span class="g">WhatsApp</span></span>
+    <span>&#128717; Fashion &bull; Jewelry &bull; <span class="g">Gadgets</span> &bull; Home Appliances</span>
+    <span>&#128205; Based in <span class="g">Ishaka, Uganda</span></span>
+    <span>&#9889; Fast Response &bull; <span class="g">Nationwide Delivery</span></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="ic">&#128717;</div>
+    Shop With <span>Confidence</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#cats">Categories</a>
+    <a href="#how">How It Works</a>
+    <a href="#prods">Products</a>
+    <a href="#delivery">Delivery</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/256768611039?text=Hello!%20I%20want%20to%20order." target="_blank" class="nav-cta">&#128362; Order Now</a>
+  </div>
+  <div class="ham" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" onclick="closeMenu()">About Us</a>
+  <a href="#cats" onclick="closeMenu()">Categories</a>
+  <a href="#how" onclick="closeMenu()">How It Works</a>
+  <a href="#prods" onclick="closeMenu()">Products</a>
+  <a href="#delivery" onclick="closeMenu()">Delivery</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="https://wa.me/256768611039" target="_blank" onclick="closeMenu()" style="color:var(--gold)!important">&#128362; Order on WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">&#11088; Uganda's #1 Personal Shopping Service</div>
+    <h1 class="hero-title">SHOP WITH<br><span class="hl">CONFIDENCE</span></h1>
+    <p class="hero-sub">Fashion, Gadgets, Jewelry &amp; Home Appliances delivered across Uganda. Browse, screenshot, WhatsApp, receive &mdash; simple as that.</p>
+    <div class="hero-btns">
+      <a href="#prods" class="btn-gold">&#128717; Browse Products</a>
+      <a href="https://wa.me/256768611039?text=Hello%20Shop%20With%20Confidence%2C%20I%20want%20to%20order." target="_blank" class="btn-green">&#128362; Order on WhatsApp</a>
+      <a href="#delivery" class="btn-white">&#128666; Nationwide Delivery</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="n">500+</div><div class="l">Happy Customers</div></div>
+      <div class="h-stat"><div class="n">1000+</div><div class="l">Deliveries</div></div>
+      <div class="h-stat"><div class="n">135+</div><div class="l">Districts</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about sec" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-box">&#128717;
+          <div class="about-badge">
+            <span class="bn">100%</span>
+            <span class="bs">Satisfaction</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="sec-lbl">&#128722; Who We Are</div>
+        <h2 class="sec-title">Your Trusted Personal<br><span>Shopper in Uganda</span></h2>
+        <p class="sec-sub" style="margin-bottom:1rem;">Shop With Confidence is a trusted personal shopping and delivery service based in Ishaka, Uganda. We help customers find and purchase quality products from trusted suppliers and deliver them anywhere in Uganda.</p>
+        <p style="font-size:.87rem;color:var(--soft);line-height:1.7;margin-bottom:1.8rem;">From fashion and jewelry to gadgets and home appliances, we source and deliver nationwide. Whether you're in Kampala, Mbarara, Gulu, or any district &mdash; we've got you covered.</p>
+        <div class="feat-grid">
+          <div class="feat-item">&#9989; Trusted Suppliers</div>
+          <div class="feat-item">&#128666; Nationwide Delivery</div>
+          <div class="feat-item">&#127991; Affordable Prices</div>
+          <div class="feat-item">&#127925; 24/7 Support</div>
+          <div class="feat-item">&#11088; Quality Products</div>
+          <div class="feat-item">&#128362; WhatsApp Orders</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats sec" id="cats">
+  <div class="container">
+    <div class="center reveal">
+      <div class="sec-lbl">&#9726; What We Offer</div>
+      <h2 class="sec-title">Browse Our <span>Categories</span></h2>
+      <p class="sec-sub">From fashion to technology &mdash; quality products delivered across Uganda.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how sec" id="how">
+  <div class="container">
+    <div class="center reveal">
+      <div class="sec-lbl">&#9776; Simple Process</div>
+      <h2 class="sec-title">How It <span>Works</span></h2>
+      <p class="sec-sub">Just 5 easy steps to get your product delivered anywhere in Uganda.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">1</div><span class="step-ico">&#128247;</span><div class="step-t">Screenshot The Product</div><div class="step-d">Find a product you like and take a screenshot.</div></div>
+      <div class="step reveal"><div class="step-num">2</div><span class="step-ico">&#128172;</span><div class="step-t">Send Via WhatsApp</div><div class="step-d">Send the screenshot to us at +256768611039.</div></div>
+      <div class="step reveal"><div class="step-num">3</div><span class="step-ico">&#128176;</span><div class="step-t">Confirm The Price</div><div class="step-d">We provide pricing and full product details.</div></div>
+      <div class="step reveal"><div class="step-num">4</div><span class="step-ico">&#128207;</span><div class="step-t">Confirm Size &amp; Quantity</div><div class="step-d">Choose your preferred size, color and quantity.</div></div>
+      <div class="step reveal"><div class="step-num">5</div><span class="step-ico">&#128666;</span><div class="step-t">Receive Delivery</div><div class="step-d">We deliver to your exact location anywhere in Uganda.</div></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="https://wa.me/256768611039?text=Hello!%20I%20want%20to%20start%20an%20order." target="_blank" class="btn-green">&#128362; Start Your Order Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products sec" id="prods">
+  <div class="container">
+    <div class="center reveal">
+      <div class="sec-lbl">&#128293; Featured</div>
+      <h2 class="sec-title">Popular <span>Products</span></h2>
+      <p class="sec-sub">See something you like? Order instantly via WhatsApp.</p>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="https://wa.me/256768611039?text=Hello!%20I'd%20like%20to%20see%20your%20full%20catalog." target="_blank" class="btn-gold" style="display:inline-flex;">&#128717; View Full Catalog on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why sec" id="why">
+  <div class="container">
+    <div class="center reveal">
+      <div class="sec-lbl">&#127941; Our Promise</div>
+      <h2 class="sec-title">Why Choose <span>Shop With Confidence</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-ico">&#9989;</div><div><div class="why-t">Trusted &amp; Verified</div><div class="why-d">Verified seller with hundreds of happy customers across Uganda.</div></div></div>
+      <div class="why-card reveal"><div class="why-ico">&#128666;</div><div><div class="why-t">Nationwide Delivery</div><div class="why-d">We deliver to every district &mdash; Kampala, Mbarara, Gulu and everywhere else.</div></div></div>
+      <div class="why-card reveal"><div class="why-ico">&#128176;</div><div><div class="why-t">Affordable Prices</div><div class="why-d">Competitive prices so you always get the best value for your money.</div></div></div>
+      <div class="why-card reveal"><div class="why-ico">&#11088;</div><div><div class="why-t">Quality Products</div><div class="why-d">Every product is verified for quality before delivery. No fakes, no disappointments.</div></div></div>
+      <div class="why-card reveal"><div class="why-ico">&#9889;</div><div><div class="why-t">Fast Response</div><div class="why-d">We respond quickly so shopping is always hassle-free and easy.</div></div></div>
+      <div class="why-card reveal"><div class="why-ico">&#129309;</div><div><div class="why-t">Excellent Service</div><div class="why-d">Our friendly team is always ready to help. Your satisfaction is our priority.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery" id="delivery">
+  <div class="container">
+    <div class="del-grid">
+      <div class="reveal">
+        <div class="sec-lbl">&#128205; Coverage</div>
+        <h2 class="sec-title">Delivering Across <span>All of Uganda</span></h2>
+        <p class="sec-sub" style="margin-bottom:1.8rem;">We proudly deliver to every district and region in Uganda. No matter where you are, we'll get your order to you.</p>
+        <div class="dist-list">
+          <div class="dist-item"><span class="pin">&#128205;</span> Kampala</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Mbarara</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Bushenyi &amp; Ishaka</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Kabale</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Fort Portal</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Hoima</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Jinja</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Mbale</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Gulu</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Lira</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Arua</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Soroti</div>
+          <div class="dist-item"><span class="pin">&#128205;</span> Masaka</div>
+          <div class="dist-item" style="color:var(--gold);font-weight:700;"><span class="pin">&#127758;</span> + Every District!</div>
+        </div>
+      </div>
+      <div class="del-map reveal">
+        <div class="map-box">
+          &#127758;
+          <div class="del-dot"></div>
+          <div class="del-dot"></div>
+          <div class="del-dot"></div>
+          <div class="del-dot"></div>
+          <div class="del-dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-b reveal"><span class="stat-n" data-target="500">0</span><div class="stat-l">Happy Customers</div></div>
+      <div class="stat-b reveal"><span class="stat-n" data-target="1000">0</span><div class="stat-l">Successful Deliveries</div></div>
+      <div class="stat-b reveal"><span class="stat-n" data-target="100">0</span><div class="stat-l">% Customer Satisfaction</div></div>
+      <div class="stat-b reveal"><span class="stat-n" style="font-size:1.8rem;padding-top:.4rem;">All<br>Regions</span><div class="stat-l">Covered Nationwide</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi sec" id="testi">
+  <div class="container">
+    <div class="center reveal">
+      <div class="sec-lbl">&#10084; Customer Love</div>
+      <h2 class="sec-title">What Our Customers <span>Say</span></h2>
+    </div>
+    <div class="testi-wrap">
+      <div class="testi-track" id="testiTrack"></div>
+    </div>
+    <div class="t-nav">
+      <button class="t-btn" onclick="slideT(-1)">&#8592;</button>
+      <button class="t-btn" onclick="slideT(1)">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact sec" id="contact">
+  <div class="container">
+    <div class="center reveal" style="margin-bottom:3rem;">
+      <div class="sec-lbl">&#9993; Get In Touch</div>
+      <h2 class="sec-title">Contact <span>Us</span></h2>
+      <p class="sec-sub">Ready to order? Have a question? We're always here to help.</p>
+    </div>
+    <div class="con-grid">
+      <div class="con-info reveal">
+        <div class="con-item">
+          <div class="con-ico">&#128722;</div>
+          <div><div class="con-lbl">Business</div><div class="con-val">Shop With Confidence</div></div>
+        </div>
+        <div class="con-item">
+          <div class="con-ico">&#128205;</div>
+          <div><div class="con-lbl">Location</div><div class="con-val">Ishaka, Bushenyi &mdash; Uganda</div></div>
+        </div>
+        <div class="con-item">
+          <div class="con-ico">&#128222;</div>
+          <div><div class="con-lbl">Phone / WhatsApp</div><div class="con-val">+256 768 611 039</div></div>
+        </div>
+        <div class="con-item">
+          <div class="con-ico">&#128666;</div>
+          <div><div class="con-lbl">Delivery</div><div class="con-val">All Districts of Uganda</div></div>
+        </div>
+        <a href="https://wa.me/256768611039?text=Hello%20Shop%20With%20Confidence%2C%20I%20want%20to%20get%20in%20touch." target="_blank" class="wa-big">
+          &#128362; Chat With Us on WhatsApp
+        </a>
+      </div>
+      <div class="reveal">
+        <div class="cf">
+          <h3>Send a Message</h3>
+          <div class="fg"><label>Your Name</label><input type="text" placeholder="Enter your full name" id="cName"></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+256 700 000 000" id="cPhone"></div>
+          <div class="fg"><label>Product Interest</label>
+            <select id="cCat">
+              <option value="">Select a category</option>
+              <option>Women's Fashion</option>
+              <option>Men's Fashion</option>
+              <option>Jewelry</option>
+              <option>Fashion Accessories</option>
+              <option>Gadgets &amp; Electronics</option>
+              <option>Home Appliances</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Your Message</label><textarea placeholder="Tell us what product you're looking for..." id="cMsg"></textarea></div>
+          <button class="cf-submit" onclick="sendWA()">&#128362; Send via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready To Shop With <span>Confidence</span>?</h2>
+  <p>Send us a screenshot of the product you want and we'll handle the rest. Delivered anywhere in Uganda.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/256768611039?text=Hello!%20I'm%20ready%20to%20order!" target="_blank" class="btn-green">&#128362; Chat on WhatsApp</a>
+    <a href="#prods" class="btn-white">&#128717; Browse Products</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <span class="foot-logo">&#128717; Shop With <span>Confidence</span></span>
+        <p>Your trusted personal shopper in Uganda. We source and deliver quality products &mdash; fashion, jewelry, gadgets and home appliances &mdash; anywhere in Uganda.</p>
+        <div class="socials">
+          <a href="https://wa.me/256768611039" target="_blank" class="soc">&#128362;</a>
+          <span class="soc">f</span>
+          <span class="soc">&#128247;</span>
+          <span class="soc">&#9654;</span>
+          <span class="soc">&#120143;</span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#cats">Categories</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#prods">Products</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Women's Fashion</a></li>
+          <li><a href="#">Men's Fashion</a></li>
+          <li><a href="#">Jewelry</a></li>
+          <li><a href="#">Accessories</a></li>
+          <li><a href="#">Gadgets</a></li>
+          <li><a href="#">Home Appliances</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">&#128205; Ishaka, Uganda</a></li>
+          <li><a href="https://wa.me/256768611039" target="_blank">&#128222; +256 768 611 039</a></li>
+          <li><a href="#">&#128666; Nationwide Delivery</a></li>
+          <li><a href="https://wa.me/256768611039" target="_blank">&#128362; WhatsApp Orders</a></li>
+        </ul>
+        <div style="margin-top:1rem;padding:.9rem;background:rgba(250,204,21,.1);border-radius:12px;border:1px solid rgba(250,204,21,.2);">
+          <div style="font-size:.72rem;color:var(--gold);font-weight:700;margin-bottom:3px;">OPEN HOURS</div>
+          <div style="font-size:.79rem;color:rgba(255,255,255,.7);">Mon&ndash;Sat: 8AM &ndash; 8PM</div>
+          <div style="font-size:.79rem;color:rgba(255,255,255,.7);">Sunday: 10AM &ndash; 6PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>&copy; 2025 <span>Shop With Confidence</span>. All Rights Reserved. Ishaka, Uganda.</p>
+      <p style="font-size:.72rem;">Delivering Quality Products Across Uganda &#127482;&#127468;</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load',function(){
+  setTimeout(function(){document.getElementById('loader').classList.add('gone');},1900);
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',function(){
+  document.getElementById('btt').classList.toggle('show',window.scrollY>400);
+});
+
+// MOBILE MENU
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobMenu').classList.toggle('open');
+}
+function closeMenu(){
+  document.getElementById('ham').classList.remove('open');
+  document.getElementById('mobMenu').classList.remove('open');
+}
+
+// CATEGORIES
+var cats=[
+  {n:"Women's Fashion",d:"Dresses, tops, shoes & handbags. Trendy styles for every woman.",e:"&#128247;&#128247;",ico:"&#128247;",q:"Women's%20Fashion"},
+  {n:"Men's Fashion",d:"Shirts, suits, shoes & accessories. Smart & casual styles for men.",ico:"&#128084;",q:"Men's%20Fashion"},
+  {n:"Jewelry",d:"Necklaces, rings, earrings & luxury pieces for every occasion.",ico:"&#128142;",q:"Jewelry"},
+  {n:"Accessories",d:"Belts, sunglasses, watches & scarves. Complete your look.",ico:"&#128084;",q:"Accessories"},
+  {n:"Gadgets",d:"Smartphones, earphones, smartwatches & the latest tech.",ico:"&#128241;",q:"Gadgets"},
+  {n:"Home Appliances",d:"Blenders, irons, fans & kitchen essentials at your doorstep.",ico:"&#127968;",q:"Home%20Appliances"}
+];
+var cg=document.getElementById('catGrid');
+cats.forEach(function(c){
+  cg.innerHTML+='<div class="cat-card reveal">'
+    +'<div class="cat-img">'+c.ico+'</div>'
+    +'<div class="cat-body">'
+    +'<div class="cat-name">'+c.n+'</div>'
+    +'<div class="cat-desc">'+c.d+'</div>'
+    +'<a href="https://wa.me/256768611039?text=Hello!%20I\'m%20interested%20in%20'+c.q+'." target="_blank" class="cat-btn">Shop Now &#8594;</a>'
+    +'</div></div>';
+});
+
+// PRODUCTS
+var prods=[
+  {n:"Floral Summer Dress",c:"Women's Fashion",p:"UGX 45,000",e:"&#128236;",tag:"Trending"},
+  {n:"Men's Slim-Fit Suit",c:"Men's Fashion",p:"UGX 120,000",e:"&#128084;",tag:"New"},
+  {n:"Gold Jewelry Set",c:"Jewelry",p:"UGX 55,000",e:"&#128142;",tag:"Bestseller"},
+  {n:"Wireless Earbuds",c:"Gadgets",p:"UGX 75,000",e:"&#127911;",tag:"Hot Deal"},
+  {n:"Ladies Leather Bag",c:"Accessories",p:"UGX 38,000",e:"&#128092;",tag:"Trending"},
+  {n:"Electric Blender",c:"Home Appliances",p:"UGX 65,000",e:"&#127747;",tag:"Popular"},
+  {n:"Silver Necklace",c:"Jewelry",p:"UGX 30,000",e:"&#128336;",tag:"New"},
+  {n:"Smart Watch",c:"Gadgets",p:"UGX 95,000",e:"&#8987;",tag:"Featured"}
+];
+var pg=document.getElementById('prodGrid');
+prods.forEach(function(p){
+  var msg=encodeURIComponent('Hello Shop With Confidence,\n\nI\'m interested in:\n\nProduct: '+p.n+'\nPrice: '+p.p+'\nCategory: '+p.c+'\n\nPlease provide more details.');
+  pg.innerHTML+='<div class="prod-card reveal">'
+    +'<div class="prod-img">'+p.e+'<div class="prod-tag">'+p.tag+'</div></div>'
+    +'<div class="prod-body">'
+    +'<div class="prod-name">'+p.n+'</div>'
+    +'<div class="prod-cat">'+p.c+'</div>'
+    +'<div class="prod-foot">'
+    +'<div class="prod-price">'+p.p+'</div>'
+    +'<a href="https://wa.me/256768611039?text='+msg+'" target="_blank" class="prod-btn">&#128362; Order</a>'
+    +'</div></div></div>';
+});
+
+// TESTIMONIALS
+var testis=[
+  {t:"I ordered a dress from Kampala and it arrived in 2 days! Quality was exactly as described. Highly recommend!",n:"Sarah Nakato",l:"Kampala",e:"&#128105;"},
+  {t:"Amazing service! Sent a screenshot and they sourced my earphones at a better price. Fast delivery to Mbarara.",n:"David Tumusiime",l:"Mbarara",e:"&#128104;"},
+  {t:"Ordered jewelry as a gift for my wife. Beautifully packaged and delivered on time. Will definitely order again!",n:"Patrick Onyango",l:"Jinja",e:"&#128104;"},
+  {t:"They delivered to Gulu! Chat on WhatsApp, confirm, pay, receive. Simple and trustworthy. Very impressed!",n:"Grace Akello",l:"Gulu",e:"&#128105;"},
+  {t:"The blender works perfectly. They gave updates throughout delivery. Excellent customer care!",n:"Annet Kyomuhendo",l:"Bushenyi",e:"&#128105;"},
+  {t:"Got my smartwatch delivered to Fort Portal within 3 days. Very responsive on WhatsApp. Prices are very fair!",n:"Robert Bwire",l:"Fort Portal",e:"&#128104;"}
+];
+var tt=document.getElementById('testiTrack');
+testis.forEach(function(t){
+  tt.innerHTML+='<div class="testi-card">'
+    +'<div class="t-quote">"</div>'
+    +'<div class="t-text">"'+t.t+'"</div>'
+    +'<div class="t-foot">'
+    +'<div class="t-ava">'+t.e+'</div>'
+    +'<div><div class="t-name">'+t.n+'</div><div class="t-loc">&#128205; '+t.l+'</div><div class="t-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div></div>'
+    +'</div></div>';
+});
+var tPos=0;
+function slideT(d){
+  tPos=Math.max(0,Math.min(testis.length-1,tPos+d));
+  tt.style.transform='translateX(-'+(tPos*335)+'px)';
+}
+setInterval(function(){
+  tPos=tPos>=testis.length-1?0:tPos+1;
+  tt.style.transform='translateX(-'+(tPos*335)+'px)';
+},4500);
+
+// COUNTER
+function runCounters(){
+  document.querySelectorAll('.stat-n[data-target]').forEach(function(el){
+    var target=+el.dataset.target,cur=0,step=Math.ceil(target/60);
+    var iv=setInterval(function(){
+      cur=Math.min(cur+step,target);
+      el.textContent=cur.toLocaleString()+(target===100?'':'+');
+      if(cur>=target)clearInterval(iv);
+    },28);
+  });
+}
+var statsObs=new IntersectionObserver(function(entries){
+  if(entries[0].isIntersecting){runCounters();statsObs.disconnect();}
+},{threshold:0.3});
+var statsSec=document.querySelector('.stats');
+if(statsSec)statsObs.observe(statsSec);
+
+// SCROLL REVEAL
+var revealObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+function observeAll(){
+  document.querySelectorAll('.reveal').forEach(function(el){revealObs.observe(el);});
+}
+observeAll();
+// Re-observe after dynamic content
+setTimeout(observeAll,100);
+
+// CONTACT FORM
+function sendWA(){
+  var name=document.getElementById('cName').value.trim();
+  var phone=document.getElementById('cPhone').value.trim();
+  var cat=document.getElementById('cCat').value;
+  var msg=document.getElementById('cMsg').value.trim();
+  if(!name){alert('Please enter your name.');return;}
+  var text='Hello Shop With Confidence!\n\nName: '+name+'\nPhone: '+(phone||'Not provided')+'\nInterest: '+(cat||'General')+'\n\nMessage:\n'+(msg||'No message.');
+  window.open('https://wa.me/256768611039?text='+encodeURIComponent(text),'_blank');
+}
+</script>
+</body>
+</html>
